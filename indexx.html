@@ -1,4 +1,427 @@
-<p><span>📍</span> آدرس: یاسوج، میدان امام حسین، بلوار پاسداران، دانشگاه یاسوج</p>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>دانشگاه یاسوج | بهار علم و دانش</title>
+    
+    <style>
+        /* ============================================
+           فونت و تنظیمات پایه
+           ============================================ */
+        @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            background-color: #f0f5f0;
+            color: #1e3a2f;
+            line-height: 1.9;
+            padding: 25px 20px;
+            direction: rtl;
+        }
+
+        /* ============================================
+           HEADER (ارتفاع ۸۰ تا ۱۲۰ پیکسل)
+           ============================================ */
+        header {
+            background: linear-gradient(145deg, #1a4a3a, #2d6b53);
+            color: #ffffff;
+            padding: 18px 30px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 24px 24px 0 0;
+            box-shadow: 0 6px 18px rgba(0, 40, 20, 0.3);
+            flex-wrap: wrap;
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        header .logo-icon {
+            font-size: 2.8rem;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 4px 16px;
+            border-radius: 50px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #f9e6b3;
+        }
+
+        header .slogan {
+            font-size: 1rem;
+            opacity: 0.9;
+            border-right: 3px solid #f9c74f;
+            padding-right: 16px;
+            color: #e0f0e6;
+            font-style: italic;
+        }
+
+        /* ============================================
+           NAV (منوی افقی با Flexbox)
+           ============================================ */
+        nav {
+            background: #e8f0ea;
+            padding: 10px 24px;
+            border-radius: 0 0 18px 18px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1a4a3a;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 8px 18px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 2px solid transparent;
+        }
+
+        nav ul li a:hover {
+            background: #1a4a3a;
+            color: #f9e6b3;
+            border-color: #f9c74f;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(26, 74, 58, 0.25);
+        }
+
+        /* ============================================
+           MAIN – بخش‌های محتوا
+           ============================================ */
+        main {
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 28px 30px;
+            margin-bottom: 32px;
+            border-radius: 24px;
+            box-shadow: 0 4px 16px rgba(0, 50, 30, 0.07);
+            border-right: 6px solid #2d6b53;
+            transition: 0.25s;
+        }
+
+        section:hover {
+            box-shadow: 0 8px 24px rgba(0, 70, 40, 0.13);
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            color: #1a4a3a;
+            border-bottom: 4px solid #c7e0d2;
+            padding-bottom: 12px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+          }
+
+        /* ============================================
+           BANNER (خانه)
+           ============================================ */
+        #home .banner {
+            background: linear-gradient(135deg, #1a4a3a, #3d7a60);
+            padding: 44px 30px;
+            border-radius: 20px;
+            text-align: center;
+            color: #fff;
+            box-shadow: inset 0 0 0 2px rgba(255, 215, 120, 0.15);
+        }
+
+        #home .banner h2 {
+            font-size: 2.4rem;
+            color: #f9e6b3;
+            border: none;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        #home .banner p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+        }
+
+        .banner-badge {
+            display: inline-block;
+            margin-top: 16px;
+            background: #f9c74f;
+            color: #1e3a2f;
+            padding: 6px 30px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* ============================================
+           کارت‌های دانشکده (Flexbox افقی)
+           ============================================ */
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 12px;
+        }
+
+        .card {
+            background: #f7fbf8;
+            flex: 1 1 230px;
+            max-width: 290px;
+            padding: 28px 18px 32px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 6px 16px rgba(0, 40, 20, 0.07);
+            transition: 0.35s;
+            border: 1px solid #d4e8dc;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 18px 34px rgba(26, 74, 58, 0.16);
+            background: #ffffff;
+            border-color: #2d6b53;
+        }
+
+        .card-icon {
+            font-size: 3.4rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card h3 {
+            color: #1a4a3a;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #2f4d3e;
+        }
+
+        /* ============================================
+           تماس با ما
+           ============================================ */
+        .contact-info p {
+            padding: 12px 0;
+            border-bottom: 1px dashed #d0e3d8;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-info span {
+            font-size: 1.5rem;
+            min-width: 38px;
+        }
+
+        .contact-info a {
+            color: #1a4a3a;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #c7e0d2;
+            transition: 0.25s;
+        }
+
+        .contact-info a:hover {
+            color: #0c2b1f;
+            border-bottom-color: #2d6b53;
+        }
+
+        /* ============================================
+           FOOTER (رنگ پس‌زمینه متفاوت + متن مرکزی)
+           ============================================ */
+        footer {
+            background: #1a3a2e;
+            color: #d4e8dc;
+            padding: 32px 20px 28px;
+            border-radius: 24px 24px 0 0;
+            text-align: center;
+            margin-top: 35px;
+            font-size: 0.95rem;
+            border-top: 4px solid #f9c74f;
+        }
+
+        footer a {
+            color: #c7e0d2;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.25s;
+        }
+
+        footer a:hover {
+            color: #f9c74f;
+            text-decoration: underline;
+        }
+
+        .footer-social {
+            display: inline-block;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #3b5f4d;
+        }
+
+        .footer-year {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            opacity: 0.75;
+            letter-spacing: 2px;
+        }
+      /* ============================================
+           واکنش‌گرایی ساده (Responsive)
+           ============================================ */
+        @media (max-width: 768px) {
+            header {
+                height: auto;
+                flex-direction: column;
+                align-items: center;
+                padding: 18px 16px;
+                gap: 6px;
+            }
+            header h1 {
+                font-size: 1.6rem;
+            }
+            .slogan {
+                border-right: none;
+                padding-right: 0;
+                font-size: 0.9rem;
+            }
+            #home .banner h2 {
+                font-size: 1.7rem;
+            }
+            .card {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+            nav ul {
+                gap: 6px 18px;
+            }
+            nav ul li a {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🎓</span>
+            <h1>دانشگاه یاسوج</h1>
+        </div>
+        <p class="slogan">▸ دانایی، اخلاق، خدمت ◂</p>
+    </header>
+
+    <!-- ========== NAV ========== -->
+    <nav>
+        <ul>
+            <li><a href="#home">🏠 خانه</a></li>
+            <li><a href="#about">📖 درباره دانشگاه</a></li>
+            <li><a href="#faculties">🏛 دانشکده‌ها</a></li>
+            <li><a href="#contact">📞 تماس با ما</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========== MAIN ========== -->
+    <main>
+
+        <!-- بخش خانه (بنر) -->
+        <section id="home">
+            <div class="banner">
+                <h2>به دانشگاه یاسوج خوش آمدید</h2>
+                <p>
+                    قطب علمی جنوب غرب ایران • مأمن نخبگان و اندیشمندان فردا
+                </p>
+                <span class="banner-badge">★ تأسیس ۱۳۷۰ ★</span>
+            </div>
+        </section>
+
+        <!-- بخش درباره دانشگاه -->
+        <section id="about">
+            <h2>درباره دانشگاه یاسوج</h2>
+            <article>
+                <p>
+                    دانشگاه یاسوج در سال ۱۳۷۰ با هدف گسترش علوم نوین در مناطق محروم
+                    کشور تأسیس شد. امروز با بیش از ۷۰۰۰ دانشجو و ۳۰۰ عضو هیأت علمی،
+                    یکی از معتبرترین مراکز آموزش عالی در جنوب غرب ایران به شمار می‌رود.
+                </p>
+                <p style="margin-top: 12px;">
+                    <strong>افتخارات:</strong> رتبه برتر کشوری در رشته‌های مهندسی نفت،
+                    زیست‌فناوری و شیمی سبز • عضویت در اتحادیه دانشگاه‌های جهان اسلام
+                </p>
+            </article>
+        </section>
+
+        <!-- بخش دانشکده‌ها (کارت‌ها) -->
+        <section id="faculties">
+            <h2>دانشکده‌های دانشگاه یاسوج</h2>
+            <div class="card-container">
+
+                <div class="card">
+                    <span class="card-icon">⚙️</span>
+                    <h3>دانشکده مهندسی</h3>
+                    <p>
+                        رشته‌های نفت، عمران، برق و مکانیک با آزمایشگاه‌های پیشرفته
+                        و کارگاه‌های صنعتی.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">🔬</span>
+                    <h3>دانشکده علوم پایه</h3>
+                    <p>
+                        زیست‌شناسی، شیمی، فیزیک و ریاضی با پژوهش‌های کاربردی در
+                        حوزه محیط‌زیست و نانوتکنولوژی.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">📚</span>
+                    <h3>دانشکده علوم انسانی</h3>
+                    <p>
+                        روانشناسی، حقوق، مدیریت و زبان‌های خارجی با رویکرد
+                        توسعه فرهنگی و اجتماعی منطقه.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- بخش تماس با ما -->
+        <section id="contact">
+            <h2>تماس با ما</h2>
+            <div class="contact-info">
+              <p><span>📍</span> آدرس: یاسوج، میدان امام حسین، بلوار پاسداران، دانشگاه یاسوج</p>
                 <p><span>📞</span> تلفن روابط عمومی: ۰۷۴-۳۳۲۲۱۱۱۱</p>
                 <p><span>✉️</span> ایمیل: info@yu.ac.ir</p>
                 <p><span>🌐</span> وب‌سایت: <a href="https://www.yu.ac.ir" target="_blank">yu.ac.ir</a></p>
